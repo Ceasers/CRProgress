@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "isDemo": false,
-  "fetchedAt": "2026-12-28T02:50:40.258Z",
+  "fetchedAt": "2026-12-28T03:03:39.048Z",
   "dateKey": "2026-12-28",
   "timeZone": "Asia/Shanghai",
   "maxLevel": 16,
@@ -829,7 +829,7 @@
       "maxEvolutionLevel": 2,
       "starLevel": 0,
       "iconUrl": "https://api-assets.clashroyale.com/cards/300/Avli3W7BxU9HQ2SoLiXnBgGx25FoNXUSFm7OcAk68ek.png",
-      "evolutionIconUrl": null
+      "evolutionIconUrl": "https://royaleapi.github.io/cr-api-assets/cards-150/magic-archer-ev1.png"
     },
     {
       "id": 26000032,
@@ -1125,7 +1125,7 @@
       "maxEvolutionLevel": 2,
       "starLevel": 1,
       "iconUrl": "https://api-assets.clashroyale.com/cards/300/RsFaHgB3w6vXsTjXdPr3x8l_GbV9TbOUCvIx07prbrQ.png",
-      "evolutionIconUrl": null
+      "evolutionIconUrl": "https://royaleapi.github.io/cr-api-assets/cards-150/electro-wizard-ev1.png"
     },
     {
       "id": 26000096,
@@ -1236,7 +1236,7 @@
       "maxEvolutionLevel": 2,
       "starLevel": 1,
       "iconUrl": "https://api-assets.clashroyale.com/cards/300/W3dkw0HTw9n1jB-zbknY2w3wHuyuLxSRIAV5fUT1SEY.png",
-      "evolutionIconUrl": null
+      "evolutionIconUrl": "https://royaleapi.github.io/cr-api-assets/cards-150/ice-wizard-ev1.png"
     },
     {
       "id": 26000106,
@@ -1865,7 +1865,7 @@
       "maxEvolutionLevel": 2,
       "starLevel": 1,
       "iconUrl": "https://api-assets.clashroyale.com/cards/300/SU4qFXmbQXWjvASxVI6z9IJuTYolx4A0MKK90sTIE88.png",
-      "evolutionIconUrl": null
+      "evolutionIconUrl": "https://royaleapi.github.io/cr-api-assets/cards-150/bowler-ev1.png"
     },
     {
       "id": 26000045,
@@ -2013,7 +2013,7 @@
       "maxEvolutionLevel": 2,
       "starLevel": 1,
       "iconUrl": "https://api-assets.clashroyale.com/cards/300/qBipxLo-3hhCnPrApp2Nn3b2NgrSrvwzWytvREev0CY.png",
-      "evolutionIconUrl": null
+      "evolutionIconUrl": "https://royaleapi.github.io/cr-api-assets/cards-150/balloon-ev1.png"
     },
     {
       "id": 28000015,
@@ -2050,7 +2050,7 @@
       "maxEvolutionLevel": 2,
       "starLevel": 1,
       "iconUrl": "https://api-assets.clashroyale.com/cards/300/Gb0G1yNy0i5cIGUHin8uoFWxqntNtRPhY_jeMXg7HnA.png",
-      "evolutionIconUrl": null
+      "evolutionIconUrl": "https://royaleapi.github.io/cr-api-assets/cards-150/barbarian-barrel-ev1.png"
     },
     {
       "id": 26000027,
@@ -2087,7 +2087,7 @@
       "maxEvolutionLevel": 2,
       "starLevel": 0,
       "iconUrl": "https://api-assets.clashroyale.com/cards/300/M7fXlrKXHu2IvpSGpk36kXVstslbR08Bbxcy0jQcln8.png",
-      "evolutionIconUrl": null
+      "evolutionIconUrl": "https://royaleapi.github.io/cr-api-assets/cards-150/dark-prince-ev1.png"
     },
     {
       "id": 26000063,
@@ -3012,7 +3012,7 @@
       "maxEvolutionLevel": 2,
       "starLevel": 2,
       "iconUrl": "https://api-assets.clashroyale.com/cards/300/-T_e4YLbuhPBKbYnBwQfXgynNpp5eOIN_0RracYwL9c.png",
-      "evolutionIconUrl": null
+      "evolutionIconUrl": "https://royaleapi.github.io/cr-api-assets/cards-150/mega-minion-ev1.png"
     },
     {
       "id": 26000018,
@@ -3049,7 +3049,7 @@
       "maxEvolutionLevel": 2,
       "starLevel": 0,
       "iconUrl": "https://api-assets.clashroyale.com/cards/300/Fmltc4j3Ve9vO_xhHHPEO3PRP3SmU2oKp2zkZQHRZT4.png",
-      "evolutionIconUrl": null
+      "evolutionIconUrl": "https://royaleapi.github.io/cr-api-assets/cards-150/mini-pekka-ev1.png"
     },
     {
       "id": 26000014,
@@ -3271,7 +3271,7 @@
       "maxEvolutionLevel": 2,
       "starLevel": 1,
       "iconUrl": "https://api-assets.clashroyale.com/cards/300/r05cmpwV1o7i7FHodtZwW3fmjbXCW34IJCsDEV5cZC4.png",
-      "evolutionIconUrl": null
+      "evolutionIconUrl": "https://royaleapi.github.io/cr-api-assets/cards-150/ice-golem-ev1.png"
     },
     {
       "id": 26000011,
@@ -3974,7 +3974,7 @@
       "maxEvolutionLevel": 2,
       "starLevel": 1,
       "iconUrl": "https://api-assets.clashroyale.com/cards/300/LjSfSbwQfkZuRJY4pVxKspZ-a0iM5KAhU8w-a_N5Z7Y.png",
-      "evolutionIconUrl": null
+      "evolutionIconUrl": "https://royaleapi.github.io/cr-api-assets/cards-150/tombstone-ev1.png"
     },
     {
       "id": 26000001,
@@ -4825,7 +4825,7 @@
       "maxEvolutionLevel": 2,
       "starLevel": 1,
       "iconUrl": "https://api-assets.clashroyale.com/cards/300/X_DQUye_OaS3QN6VC9CPw05Fit7wvSm3XegXIXKP--0.png",
-      "evolutionIconUrl": null
+      "evolutionIconUrl": "https://royaleapi.github.io/cr-api-assets/cards-150/goblins-ev1.png"
     },
     {
       "id": 28000018,
@@ -4936,7 +4936,7 @@
       "maxEvolutionLevel": 2,
       "starLevel": 0,
       "iconUrl": "https://api-assets.clashroyale.com/cards/300/NA6W8S1JBYBlOPwD3dNvJLFvVDKq-UuBs_J3i3ewLFI.png",
-      "evolutionIconUrl": null
+      "evolutionIconUrl": "https://royaleapi.github.io/cr-api-assets/cards-150/berserker-ev1.png"
     },
     {
       "id": 27000002,
