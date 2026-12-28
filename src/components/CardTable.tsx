@@ -17,6 +17,7 @@ type SortCol =
   | 'realLevel'
   | 'count'
   | 'nextLevelCards'
+  | 'nextLevelGold'
   | 'goldNeededToMax'
   | 'cardsNeededToMax'
   | 'overallProgressPct';
@@ -63,6 +64,12 @@ export function CardTable({ t, lang, cards }: CardTableProps) {
       if (sortCol === 'rarity') {
         const diff = RARITY_ORDER.indexOf(a.rarity) - RARITY_ORDER.indexOf(b.rarity);
         return factor * (diff !== 0 ? diff : collator.compare(a.name, b.name));
+      }
+      if (sortCol === 'nextLevelGold' && sortDir === 'ascending') {
+        const av = a.unlocked && !a.isMaxed && a.nextLevelGold > 0 ? a.nextLevelGold : Infinity;
+        const bv = b.unlocked && !b.isMaxed && b.nextLevelGold > 0 ? b.nextLevelGold : Infinity;
+        if (av !== bv) return av - bv;
+        return collator.compare(a.name, b.name);
       }
       return factor * (a[sortCol] - b[sortCol]);
     });
@@ -151,6 +158,7 @@ export function CardTable({ t, lang, cards }: CardTableProps) {
               {renderSortTh('realLevel', t.cardColLevel, 'number')}
               {renderSortTh('count', t.cardColCopies, 'number')}
               {renderSortTh('nextLevelCards', t.cardColNext, 'number')}
+              {renderSortTh('nextLevelGold', t.cardColNextGold, 'number')}
               {renderSortTh('goldNeededToMax', t.cardColGoldMax, 'number')}
               {renderSortTh('cardsNeededToMax', t.cardColCardsMax, 'number')}
               {renderSortTh('overallProgressPct', t.cardColProgress, 'number')}
@@ -195,6 +203,21 @@ export function CardTable({ t, lang, cards }: CardTableProps) {
                   </td>
                   <td className="num" data-label={t.cardColNext} data-value={card.nextLevelCards}>
                     {card.isMaxed ? '—' : formatNumber(card.nextLevelCards, lang)}
+                  </td>
+                  <td
+                    className="num"
+                    data-label={t.cardColNextGold}
+                    data-value={card.nextLevelGold}
+                    style={{
+                      color:
+                        card.unlocked && !card.isMaxed && card.nextLevelGold > 0
+                          ? '#fde68a'
+                          : '#94a3b8',
+                    }}
+                  >
+                    {card.isMaxed || !card.unlocked || card.nextLevelGold <= 0
+                      ? '—'
+                      : formatNumber(card.nextLevelGold, lang)}
                   </td>
                   <td
                     className="num"

@@ -150,6 +150,22 @@ export function CardGrid({ t, lang, cards }: CardGridProps) {
 
             <div>{renderStatus(card, t)}</div>
 
+            <div className="card-next-gold">
+              <span className="card-next-gold-label">
+                <Coins size={12} aria-hidden="true" />
+                {t.nextGoldLabel}
+              </span>
+              <strong
+                className={
+                  card.unlocked && !card.isMaxed && card.nextLevelGold > 0 ? 'gold-txt' : 'muted-txt'
+                }
+              >
+                {card.unlocked && !card.isMaxed && card.nextLevelGold > 0
+                  ? formatNumber(card.nextLevelGold, lang)
+                  : '—'}
+              </strong>
+            </div>
+
             <div className="card-max-need">
               <div className="need-cell">
                 <span>{t.needGoldShort}</span>

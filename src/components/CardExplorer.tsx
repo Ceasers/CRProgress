@@ -18,10 +18,13 @@ type CardTab = 'unlocked' | 'tower' | 'missing';
 type StatusFilter = 'all' | 'upgradeable' | 'canMax' | 'notMaxed' | 'maxed' | 'evo';
 type SortOption =
   | 'goldDesc'
+  | 'nextGoldAsc'
+  | 'nextGoldDesc'
   | 'cardsDesc'
   | 'levelDesc'
   | 'levelAsc'
   | 'progressDesc'
+  | 'progressAsc'
   | 'nameAsc';
 type ViewMode = 'grid' | 'table';
 
@@ -59,6 +62,19 @@ export function CardExplorer({
       switch (sortBy) {
         case 'goldDesc':
           return b.goldNeededToMax - a.goldNeededToMax || b.cardsNeededToMax - a.cardsNeededToMax;
+        case 'nextGoldAsc': {
+          const ag = a.unlocked && !a.isMaxed && a.nextLevelGold > 0 ? a.nextLevelGold : Infinity;
+          const bg = b.unlocked && !b.isMaxed && b.nextLevelGold > 0 ? b.nextLevelGold : Infinity;
+          if (ag !== bg) return ag - bg;
+          if (a.canUpgradeNext !== b.canUpgradeNext) return a.canUpgradeNext ? -1 : 1;
+          return a.cardsNeededToMax - b.cardsNeededToMax || a.name.localeCompare(b.name);
+        }
+        case 'nextGoldDesc':
+          return (
+            b.nextLevelGold - a.nextLevelGold ||
+            b.goldNeededToMax - a.goldNeededToMax ||
+            a.name.localeCompare(b.name)
+          );
         case 'cardsDesc':
           return b.cardsNeededToMax - a.cardsNeededToMax || b.goldNeededToMax - a.goldNeededToMax;
         case 'levelDesc':
@@ -67,6 +83,12 @@ export function CardExplorer({
           return a.realLevel - b.realLevel || a.name.localeCompare(b.name);
         case 'progressDesc':
           return b.overallProgressPct - a.overallProgressPct || b.realLevel - a.realLevel;
+        case 'progressAsc':
+          return (
+            a.overallProgressPct - b.overallProgressPct ||
+            a.realLevel - b.realLevel ||
+            a.name.localeCompare(b.name)
+          );
         case 'nameAsc':
           return a.name.localeCompare(b.name);
       }
@@ -183,10 +205,13 @@ export function CardExplorer({
             aria-label={t.sortLabel}
           >
             <option value="goldDesc">{t.sortGoldDesc}</option>
+            <option value="nextGoldAsc">{t.sortNextGoldAsc}</option>
+            <option value="nextGoldDesc">{t.sortNextGoldDesc}</option>
             <option value="cardsDesc">{t.sortCardsDesc}</option>
             <option value="levelDesc">{t.sortLevelDesc}</option>
             <option value="levelAsc">{t.sortLevelAsc}</option>
             <option value="progressDesc">{t.sortProgressDesc}</option>
+            <option value="progressAsc">{t.sortProgressAsc}</option>
             <option value="nameAsc">{t.sortNameAsc}</option>
           </select>
         )}
