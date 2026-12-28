@@ -3,6 +3,7 @@ import { ArrowUp, ArrowUpCircle, CheckCircle2, Coins, Lock, Sparkles } from 'luc
 import type { Dict, Lang } from '../types-ui';
 import type { CardItem } from '../types';
 import { formatNumber, RARITY_LABELS, RARITY_ORDER, RARITY_STYLES } from '../i18n';
+import { getCardImageCandidates } from '../utils/cardImages';
 
 interface CardTableProps {
   t: Dict;
@@ -21,6 +22,32 @@ type SortCol =
   | 'overallProgressPct';
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+
+function TableCardThumb({ card, color }: { card: CardItem; color: string }) {
+  const candidates = getCardImageCandidates(card);
+  const [srcIdx, setSrcIdx] = useState(0);
+  const src = srcIdx < candidates.length ? candidates[srcIdx] : null;
+
+  if (!src) {
+    return (
+      <span
+        className="table-rarity-dot"
+        style={{ background: color }}
+        aria-hidden="true"
+      />
+    );
+  }
+  return (
+    <img
+      className="table-card-thumb"
+      src={src}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      onError={() => setSrcIdx((idx) => idx + 1)}
+    />
+  );
+}
 
 export function CardTable({ t, lang, cards }: CardTableProps) {
   const [sortCol, setSortCol] = useState<SortCol>('goldNeededToMax');
@@ -137,11 +164,7 @@ export function CardTable({ t, lang, cards }: CardTableProps) {
                 <tr key={card.id}>
                   <th scope="row">
                     <span className="table-card-cell">
-                      <span
-                        className="table-rarity-dot"
-                        style={{ background: style.color }}
-                        aria-hidden="true"
-                      />
+                      <TableCardThumb key={card.id} card={card} color={style.color} />
                       <span>{card.name}</span>
                       {card.hasEvolution && (
                         <span className={`evo-pill ${card.evolutionUnlocked ? '' : 'locked'}`}>

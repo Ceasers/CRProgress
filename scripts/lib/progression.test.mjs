@@ -183,3 +183,41 @@ test('upsertHistory deduplicates same day and strips demo entries on real refres
   assert.equal(updated2.entries.length, 1);
   assert.equal(updated2.entries[0].maxedCount, 26);
 });
+
+test('computeCardProgress populates RoyaleAPI fallback icons and prefers official API iconUrls', () => {
+  const fallback = computeCardProgress({
+    id: 26000018,
+    name: 'Mini P.E.K.K.A',
+    rarity: 'rare',
+    level: 10,
+    maxLevel: 12,
+    count: 100,
+    maxEvolutionLevel: 1,
+    evolutionLevel: 1,
+  });
+  assert.equal(fallback.iconUrl, 'https://royaleapi.github.io/cr-api-assets/cards-150/mini-pekka.png');
+  assert.equal(
+    fallback.evolutionIconUrl,
+    'https://royaleapi.github.io/cr-api-assets/cards-150/mini-pekka-ev1.png',
+  );
+
+  const official = computeCardProgress({
+    id: 26000000,
+    name: 'Knight',
+    rarity: 'common',
+    level: 12,
+    maxLevel: 14,
+    count: 50,
+    maxEvolutionLevel: 1,
+    evolutionLevel: 1,
+    iconUrls: {
+      medium: 'https://api-assets.clashroyale.com/cards/300/knight.png',
+      evolutionMedium: 'https://api-assets.clashroyale.com/cardevolutions/300/knight.png',
+    },
+  });
+  assert.equal(official.iconUrl, 'https://api-assets.clashroyale.com/cards/300/knight.png');
+  assert.equal(
+    official.evolutionIconUrl,
+    'https://api-assets.clashroyale.com/cardevolutions/300/knight.png',
+  );
+});

@@ -863,14 +863,13 @@ a:focus-visible,
 
 .card-avatar {
   position: relative;
-  width: 52px;
-  height: 62px;
+  width: 56px;
+  height: 68px;
   border-radius: 10px;
-  background: var(--rarity-bg, rgba(30, 41, 68, 0.8));
-  border: 1px solid var(--rarity-border, var(--border-subtle));
+  background: transparent;
   display: grid;
   place-items: center;
-  overflow: hidden;
+  overflow: visible;
   flex-shrink: 0;
 }
 
@@ -879,6 +878,7 @@ a:focus-visible,
   height: 100%;
   object-fit: contain;
   display: block;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
 }
 
 .card-avatar-fallback {
@@ -1177,6 +1177,14 @@ a:focus-visible,
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+
+.table-card-thumb {
+  width: 28px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
 }
 
 .table-rarity-dot {

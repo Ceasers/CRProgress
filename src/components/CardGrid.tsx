@@ -3,6 +3,7 @@ import { ArrowUpCircle, CheckCircle2, Coins, Lock, Sparkles } from 'lucide-react
 import type { Dict, Lang } from '../types-ui';
 import type { CardItem } from '../types';
 import { formatCompact, formatNumber, RARITY_LABELS, RARITY_STYLES } from '../i18n';
+import { getCardImageCandidates } from '../utils/cardImages';
 
 interface CardGridProps {
   t: Dict;
@@ -11,8 +12,9 @@ interface CardGridProps {
 }
 
 function CardAvatar({ card }: { card: CardItem }) {
-  const [imgFailed, setImgFailed] = useState(false);
-  const src = card.evolutionUnlocked && card.evolutionIconUrl ? card.evolutionIconUrl : card.iconUrl;
+  const candidates = getCardImageCandidates(card);
+  const [srcIdx, setSrcIdx] = useState(0);
+  const src = srcIdx < candidates.length ? candidates[srcIdx] : null;
   const initials = card.name
     .split(/[\s.-]+/)
     .filter(Boolean)
@@ -23,8 +25,14 @@ function CardAvatar({ card }: { card: CardItem }) {
 
   return (
     <div className="card-avatar">
-      {src && !imgFailed ? (
-        <img src={src} alt="" loading="lazy" onError={() => setImgFailed(true)} />
+      {src ? (
+        <img
+          src={src}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          onError={() => setSrcIdx((idx) => idx + 1)}
+        />
       ) : (
         <span className="card-avatar-fallback" aria-hidden="true">
           {initials}
@@ -95,7 +103,7 @@ export function CardGrid({ t, lang, cards }: CardGridProps) {
         return (
           <article key={card.id} className={`card-tile ${card.isMaxed ? 'is-maxed' : ''}`} style={vars}>
             <div className="card-tile-top">
-              <CardAvatar card={card} />
+              <CardAvatar key={card.id} card={card} />
               <div className="card-title-block">
                 <div className="card-name" title={card.name}>
                   {card.name}

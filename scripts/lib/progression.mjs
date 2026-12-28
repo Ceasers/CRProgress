@@ -8,6 +8,36 @@ import {
   UPGRADE_GOLD,
 } from './constants.mjs';
 
+const ASSET_BASE_URL = 'https://royaleapi.github.io/cr-api-assets/cards-150';
+
+const CARD_SLUG_OVERRIDES = {
+  'P.E.K.K.A': 'pekka',
+  'Mini P.E.K.K.A': 'mini-pekka',
+};
+
+export function toCardAssetSlug(name) {
+  const clean = String(name ?? '').trim();
+  if (!clean) return '';
+  if (CARD_SLUG_OVERRIDES[clean]) return CARD_SLUG_OVERRIDES[clean];
+  return clean
+    .toLowerCase()
+    .replace(/\./g, '')
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+export function getFallbackIconUrls(name, hasEvolution = false) {
+  const slug = toCardAssetSlug(name);
+  if (!slug) {
+    return { medium: null, evolutionMedium: null };
+  }
+  return {
+    medium: `${ASSET_BASE_URL}/${slug}.png`,
+    evolutionMedium: hasEvolution ? `${ASSET_BASE_URL}/${slug}-ev1.png` : null,
+  };
+}
+
 /**
  * Normalize a Clash Royale player tag to uppercase with leading "#".
  */
@@ -94,8 +124,9 @@ export function computeCardProgress(rawCard, { unlocked = true, isSupport = fals
   const evolutionUnlocked = (rawCard.evolutionLevel ?? 0) > 0;
   const maxEvolutionLevel = rawCard.maxEvolutionLevel ?? 0;
   const evolutionLevel = rawCard.evolutionLevel ?? 0;
-  const iconUrl = rawCard.iconUrls?.medium ?? null;
-  const evolutionIconUrl = rawCard.iconUrls?.evolutionMedium ?? null;
+  const fallbackIcons = getFallbackIconUrls(rawCard.name, hasEvolution);
+  const iconUrl = rawCard.iconUrls?.medium || fallbackIcons.medium;
+  const evolutionIconUrl = rawCard.iconUrls?.evolutionMedium || fallbackIcons.evolutionMedium;
 
   if (!unlocked) {
     return {
