@@ -168,20 +168,35 @@ test('upsertHistory deduplicates same day and strips demo entries on real refres
       overallProgressPct: 60.3,
       evolutions: { unlocked: 14, available: 28 },
     },
+    levelDistribution: [
+      { level: 12, count: 0, upgradeable: 0 },
+      { level: 13, count: 40, upgradeable: 20 },
+      { level: 14, count: 30, upgradeable: 10 },
+      { level: 15, count: 17, upgradeable: 5 },
+      { level: 16, count: 25, upgradeable: 0 },
+    ],
   };
 
   const updated = upsertHistory(demoHistory, realSnapshot);
   assert.equal(updated.entries.length, 1);
   assert.equal(updated.entries[0].isDemo, false);
   assert.equal(updated.entries[0].date, '2026-12-28');
+  assert.deepEqual(updated.entries[0].levelCounts, { 13: 40, 14: 30, 15: 17, 16: 25 });
 
   // Re-running same day updates in place rather than duplicating
   const updated2 = upsertHistory(updated, {
     ...realSnapshot,
     summary: { ...realSnapshot.summary, maxedCount: 26 },
+    levelDistribution: [
+      { level: 13, count: 40, upgradeable: 20 },
+      { level: 14, count: 30, upgradeable: 10 },
+      { level: 15, count: 16, upgradeable: 5 },
+      { level: 16, count: 26, upgradeable: 0 },
+    ],
   });
   assert.equal(updated2.entries.length, 1);
   assert.equal(updated2.entries[0].maxedCount, 26);
+  assert.deepEqual(updated2.entries[0].levelCounts, { 13: 40, 14: 30, 15: 16, 16: 26 });
 });
 
 test('computeCardProgress populates RoyaleAPI fallback icons and prefers official API iconUrls', () => {

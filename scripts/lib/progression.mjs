@@ -555,6 +555,15 @@ export function upsertHistory(existingHistory, snapshot, { maxEntries = 365 } = 
     return !(entry.playerTag === snapshot.player.tag && entry.date === snapshot.dateKey);
   });
 
+  const levelCounts = {};
+  if (Array.isArray(snapshot.levelDistribution)) {
+    for (const bucket of snapshot.levelDistribution) {
+      if (bucket && bucket.count > 0) {
+        levelCounts[String(bucket.level)] = bucket.count;
+      }
+    }
+  }
+
   const newEntry = {
     date: snapshot.dateKey,
     playerTag: snapshot.player.tag,
@@ -572,6 +581,7 @@ export function upsertHistory(existingHistory, snapshot, { maxEntries = 365 } = 
     overallProgressPct: snapshot.summary.overallProgressPct,
     evoUnlocked: snapshot.summary.evolutions.unlocked,
     evoAvailable: snapshot.summary.evolutions.available,
+    levelCounts,
   };
 
   const merged = [...filtered, newEntry].sort((a, b) => a.date.localeCompare(b.date));

@@ -147,6 +147,7 @@ export interface HistoryEntry {
   overallProgressPct: number;
   evoUnlocked: number;
   evoAvailable: number;
+  levelCounts?: Record<string, number>;
 }
 
 export interface HistoryData {
