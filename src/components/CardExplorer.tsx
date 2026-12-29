@@ -21,6 +21,7 @@ type SortOption =
   | 'nextGoldAsc'
   | 'nextGoldDesc'
   | 'cardsDesc'
+  | 'cardsAsc'
   | 'levelDesc'
   | 'levelAsc'
   | 'progressDesc'
@@ -78,6 +79,12 @@ export function CardExplorer({
           );
         case 'cardsDesc':
           return b.cardsNeededToMax - a.cardsNeededToMax || b.goldNeededToMax - a.goldNeededToMax;
+        case 'cardsAsc': {
+          const ac = a.cardsNeededToMax > 0 ? a.cardsNeededToMax : Infinity;
+          const bc = b.cardsNeededToMax > 0 ? b.cardsNeededToMax : Infinity;
+          if (ac !== bc) return ac - bc;
+          return a.goldNeededToMax - b.goldNeededToMax || a.name.localeCompare(b.name);
+        }
         case 'levelDesc':
           return b.realLevel - a.realLevel || b.count - a.count;
         case 'levelAsc':
@@ -210,6 +217,7 @@ export function CardExplorer({
             <option value="nextGoldAsc">{t.sortNextGoldAsc}</option>
             <option value="nextGoldDesc">{t.sortNextGoldDesc}</option>
             <option value="cardsDesc">{t.sortCardsDesc}</option>
+            <option value="cardsAsc">{t.sortCardsAsc}</option>
             <option value="levelDesc">{t.sortLevelDesc}</option>
             <option value="levelAsc">{t.sortLevelAsc}</option>
             <option value="progressDesc">{t.sortProgressDesc}</option>
