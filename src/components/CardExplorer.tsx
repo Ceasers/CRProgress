@@ -15,7 +15,7 @@ interface CardExplorerProps {
 }
 
 type CardTab = 'unlocked' | 'tower' | 'missing';
-type StatusFilter = 'all' | 'upgradeable' | 'canMax' | 'notMaxed' | 'maxed' | 'evo';
+type StatusFilter = 'all' | 'upgradeable' | 'canMax' | 'needCards' | 'notMaxed' | 'maxed' | 'evo';
 type SortOption =
   | 'goldDesc'
   | 'nextGoldAsc'
@@ -52,6 +52,7 @@ export function CardExplorer({
       if (rarity !== 'all' && c.rarity !== rarity) return false;
       if (status === 'upgradeable' && !c.canUpgradeNext) return false;
       if (status === 'canMax' && !c.canMaxCards) return false;
+      if (status === 'needCards' && c.cardsNeededToMax <= 0) return false;
       if (status === 'notMaxed' && c.isMaxed) return false;
       if (status === 'maxed' && !c.isMaxed) return false;
       if (status === 'evo' && !c.hasEvolution) return false;
@@ -192,6 +193,7 @@ export function CardExplorer({
           <option value="all">{t.filterStatusAll}</option>
           <option value="upgradeable">{t.filterStatusUpgradeable}</option>
           <option value="canMax">{t.filterStatusCanMax}</option>
+          <option value="needCards">{t.filterStatusNeedCards}</option>
           <option value="notMaxed">{t.filterStatusNotMaxed}</option>
           <option value="maxed">{t.filterStatusMaxed}</option>
           <option value="evo">{t.filterStatusEvo}</option>
