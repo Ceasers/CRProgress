@@ -1,7 +1,14 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildSnapshot, encodeTag, normalizeTag, upsertHistory } from './lib/progression.mjs';
+import {
+  buildSnapshot,
+  encodeTag,
+  formatDateInTimezone,
+  hasRealSnapshotForDate,
+  normalizeTag,
+  upsertHistory,
+} from './lib/progression.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -62,6 +69,15 @@ async function fetchJsonWithRetry(url, token, { retries = 2 } = {}) {
   throw lastError;
 }
 
+async function readExistingLatest() {
+  try {
+    const raw = await readFile(LATEST_PATH, 'utf8');
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
 async function readExistingHistory() {
   try {
     const raw = await readFile(HISTORY_PATH, 'utf8');
@@ -71,16 +87,43 @@ async function readExistingHistory() {
   }
 }
 
+async function writeGithubOutput(key, value) {
+  const outputPath = (process.env.GITHUB_OUTPUT || '').trim();
+  if (!outputPath) return;
+  await appendFile(outputPath, `${key}=${value}\n`, 'utf8');
+}
+
 async function main() {
   const config = await loadConfig();
+  const playerTag = normalizeTag(process.env.PLAYER_TAG || config.playerTag);
+  const apiBaseUrl = (process.env.CR_API_BASE_URL || config.apiBaseUrl || 'https://proxy.royaleapi.dev/v1').replace(/\/$/, '');
+  const timeZone = config.timezone || 'Asia/Shanghai';
+  const skipIfTodayExists =
+    process.argv.includes('--skip-if-today-exists') ||
+    /^(1|true|yes)$/i.test((process.env.SKIP_IF_TODAY_EXISTS || '').trim());
+  const todayDateKey = formatDateInTimezone(new Date(), timeZone);
+
+  const [existingLatest, existingHistory] = await Promise.all([
+    readExistingLatest(),
+    readExistingHistory(),
+  ]);
+
+  if (
+    skipIfTodayExists &&
+    hasRealSnapshotForDate(existingLatest, existingHistory, { playerTag, dateKey: todayDateKey })
+  ) {
+    console.log(
+      `[fetch] Real snapshot for ${playerTag} on ${todayDateKey} (${timeZone}) already exists; skipping fetch.`,
+    );
+    await writeGithubOutput('skipped', 'true');
+    await writeGithubOutput('date_key', todayDateKey);
+    return;
+  }
+
   const token = (process.env.CR_API_TOKEN || '').trim();
   if (!token) {
     throw new Error('Missing required CR_API_TOKEN environment variable.');
   }
-
-  const playerTag = normalizeTag(process.env.PLAYER_TAG || config.playerTag);
-  const apiBaseUrl = (process.env.CR_API_BASE_URL || config.apiBaseUrl || 'https://proxy.royaleapi.dev/v1').replace(/\/$/, '');
-  const timeZone = config.timezone || 'Asia/Shanghai';
 
   console.log(`[fetch] Fetching player ${playerTag} via ${apiBaseUrl}`);
   const [playerRaw, catalogRaw] = await Promise.all([
@@ -94,12 +137,13 @@ async function main() {
     isDemo: false,
   });
 
-  const existingHistory = await readExistingHistory();
   const nextHistory = upsertHistory(existingHistory, snapshot);
 
   await mkdir(DATA_DIR, { recursive: true });
   await writeFile(LATEST_PATH, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
   await writeFile(HISTORY_PATH, `${JSON.stringify(nextHistory, null, 2)}\n`, 'utf8');
+  await writeGithubOutput('skipped', 'false');
+  await writeGithubOutput('date_key', snapshot.dateKey);
 
   console.log(
     `[fetch] Saved ${snapshot.player.name} (${snapshot.player.tag}) — ` +

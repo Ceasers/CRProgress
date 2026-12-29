@@ -1,23 +1,15 @@
-name: Refresh Data & Deploy GitHub Pages
+name: Deploy GitHub Pages
 
 on:
-  schedule:
-    # Daily at 05:00 UTC+8 (21:00 UTC)
-    - cron: '0 21 * * *'
-  workflow_dispatch:
-    inputs:
-      player_tag:
-        description: 'Optional player tag override (e.g. #2G8890R8)'
-        required: false
-        default: ''
   push:
     branches:
       - main
     paths-ignore:
       - 'README.md'
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -31,8 +23,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -42,32 +32,6 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-
-      - name: Fetch latest Clash Royale snapshot
-        env:
-          CR_API_TOKEN: ${{ secrets.CR_API_TOKEN }}
-          PLAYER_TAG: ${{ inputs.player_tag || vars.PLAYER_TAG }}
-          CR_API_BASE_URL: ${{ vars.CR_API_BASE_URL || 'https://proxy.royaleapi.dev/v1' }}
-        run: |
-          if [ -z "$CR_API_TOKEN" ]; then
-            echo "::notice::CR_API_TOKEN secret is not set yet. Deploying existing snapshot data (demo or last fetched)."
-            exit 0
-          fi
-          node scripts/fetch-player.mjs
-
-      - name: Commit updated snapshot data
-        if: env.SKIP_COMMIT != 'true'
-        run: |
-          if git diff --quiet -- public/data/latest.json public/data/history.json; then
-            echo "No snapshot changes to commit."
-            exit 0
-          fi
-          DATE_STR=$(TZ=Asia/Shanghai date +%Y-%m-%d)
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/latest.json public/data/history.json
-          git commit -m "chore(data): daily refresh ${DATE_STR} [skip ci]"
-          git push
 
       - name: Run unit tests
         run: npm test

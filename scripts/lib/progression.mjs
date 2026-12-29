@@ -544,6 +544,38 @@ export function buildSnapshot(
 }
 
 /**
+ * Check whether both latest.json and history.json already contain a real (non-demo)
+ * snapshot for the given player tag and date key.
+ */
+export function hasRealSnapshotForDate(existingLatest, existingHistory, { playerTag, dateKey }) {
+  const targetTag = normalizeTag(playerTag);
+  const sameNormalizedTag = (rawTag) => {
+    if (typeof rawTag !== 'string' || !rawTag.trim()) return false;
+    return normalizeTag(rawTag) === targetTag;
+  };
+
+  const latestMatches = Boolean(
+    existingLatest &&
+      !existingLatest.isDemo &&
+      existingLatest.dateKey === dateKey &&
+      sameNormalizedTag(existingLatest.player?.tag),
+  );
+
+  const historyMatches =
+    Array.isArray(existingHistory?.entries) &&
+    existingHistory.entries.some((entry) =>
+      Boolean(
+        entry &&
+          !entry.isDemo &&
+          entry.date === dateKey &&
+          sameNormalizedTag(entry.playerTag),
+      ),
+    );
+
+  return latestMatches && historyMatches;
+}
+
+/**
  * Append or update today's history record (idempotent per playerTag + date).
  * When a real snapshot (isDemo === false) arrives, strips previous demo rows so
  * charts show only genuine progression.

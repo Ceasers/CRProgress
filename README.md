@@ -1,6 +1,6 @@
 # CRProgress — Clash Royale 账号进度追踪
 
-参考 [Royale Progress](https://royaleprogress.com/en/) 深色竞技场风格的 **Clash Royale 账号升级进度追踪面板**，默认追踪账号 `#2G8890R8`（支持单账号配置覆盖），每日凌晨 **05:00（UTC+8）** 通过 GitHub Actions 自动拉取最新数据并部署至 GitHub Pages。
+参考 [Royale Progress](https://royaleprogress.com/en/) 深色竞技场风格的 **Clash Royale 账号升级进度追踪面板**，默认追踪账号 `#2G8890R8`（支持单账号配置覆盖），每日凌晨 **05:07（UTC+8）** 通过独立定时工作流自动拉取最新数据并部署至 GitHub Pages（并配 **05:37 UTC+8** 幂等兜底调度）。
 
 - 线上地址：<https://ceasers.github.io/CRProgress/>
 - 统计口径：基于 **2026 年 Clash Royale Lv.16 满级体系**（全链路金币 + 卡牌张数，无精英百搭卡），默认统计「已解锁战斗卡牌」，并提供勾选开关实时计入「防御塔兵种」或「未解锁卡牌」。
@@ -20,7 +20,7 @@
 
 1. **申请 API Token**：打开 [Supercell Developer Portal](https://developer.clashroyale.com/) 登录并创建 Key，在 **Allowed IP Addresses** 中填写 RoyaleAPI 代理出口 IP：`45.79.218.79`。
 2. **配置 GitHub Secret**：进入本仓库 `Settings → Secrets and variables → Actions → Secrets`，新建名为 `CR_API_TOKEN` 的 Secret，粘贴你的 Token。
-3. **触发首次拉取**：进入仓库 `Actions → Refresh Data & Deploy GitHub Pages → Run workflow`。成功后页面会自动切换为真实账号数据，并清除演示历史记录。
+3. **触发首次拉取**：进入仓库 `Actions → Daily Refresh & Deploy GitHub Pages → Run workflow`。成功后页面会自动切换为真实账号数据，并清除演示历史记录。
 
 ## 修改追踪账号
 

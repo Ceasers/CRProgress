@@ -1,0 +1,110 @@
+name: Daily Refresh & Deploy GitHub Pages
+
+on:
+  schedule:
+    # Primary off-peak run: daily at 05:07 UTC+8 (21:07 UTC)
+    - cron: '7 21 * * *'
+    # Backup run: daily at 05:37 UTC+8 (21:37 UTC), skipped automatically if today's real snapshot exists
+    - cron: '37 21 * * *'
+  workflow_dispatch:
+    inputs:
+      player_tag:
+        description: 'Optional player tag override (e.g. #2G8890R8)'
+        required: false
+        default: ''
+      force_refresh:
+        description: 'Force refresh even if a real snapshot already exists for today'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  refresh_and_build:
+    runs-on: ubuntu-latest
+    outputs:
+      skipped: ${{ steps.fetch.outputs.skipped }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch latest Clash Royale snapshot
+        id: fetch
+        env:
+          CR_API_TOKEN: ${{ secrets.CR_API_TOKEN }}
+          PLAYER_TAG: ${{ inputs.player_tag || vars.PLAYER_TAG }}
+          CR_API_BASE_URL: ${{ vars.CR_API_BASE_URL || 'https://proxy.royaleapi.dev/v1' }}
+          SKIP_IF_TODAY_EXISTS: ${{ github.event_name == 'schedule' || inputs.force_refresh == false || inputs.force_refresh == 'false' }}
+        run: |
+          if [ -z "$CR_API_TOKEN" ]; then
+            echo "::notice::CR_API_TOKEN secret is not set; skipping scheduled refresh."
+            echo "skipped=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          node scripts/fetch-player.mjs
+
+      - name: Commit updated snapshot data
+        if: steps.fetch.outputs.skipped != 'true'
+        run: |
+          if git diff --quiet -- public/data/latest.json public/data/history.json; then
+            echo "No snapshot changes to commit."
+            exit 0
+          fi
+          DATE_STR="${{ steps.fetch.outputs.date_key }}"
+          if [ -z "$DATE_STR" ]; then
+            DATE_STR=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/latest.json public/data/history.json
+          git commit -m "chore(data): daily refresh ${DATE_STR}"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Install dependencies
+        if: steps.fetch.outputs.skipped != 'true'
+        run: npm ci
+
+      - name: Run unit tests
+        if: steps.fetch.outputs.skipped != 'true'
+        run: npm test
+
+      - name: Build static site
+        if: steps.fetch.outputs.skipped != 'true'
+        env:
+          VITE_BASE_PATH: /CRProgress/
+        run: npm run build
+
+      - name: Upload Pages artifact
+        if: steps.fetch.outputs.skipped != 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: refresh_and_build
+    if: needs.refresh_and_build.outputs.skipped != 'true'
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -8,6 +8,7 @@ import {
 import {
   buildSnapshot,
   computeCardProgress,
+  hasRealSnapshotForDate,
   normalizeTag,
   upsertHistory,
 } from './progression.mjs';
@@ -234,5 +235,60 @@ test('computeCardProgress populates RoyaleAPI fallback icons and prefers officia
   assert.equal(
     official.evolutionIconUrl,
     'https://api-assets.clashroyale.com/cardevolutions/300/knight.png',
+  );
+});
+
+test('hasRealSnapshotForDate returns true only when both latest and history match real tag and date', () => {
+  const realLatest = {
+    isDemo: false,
+    dateKey: '2026-12-29',
+    player: { tag: '#2G8890R8' },
+  };
+  const realHistory = {
+    entries: [{ date: '2026-12-29', playerTag: '#2G8890R8', isDemo: false }],
+  };
+
+  assert.equal(
+    hasRealSnapshotForDate(realLatest, realHistory, {
+      playerTag: '2g889or8',
+      dateKey: '2026-12-29',
+    }),
+    true,
+  );
+  assert.equal(
+    hasRealSnapshotForDate(null, realHistory, {
+      playerTag: '#2G8890R8',
+      dateKey: '2026-12-29',
+    }),
+    false,
+  );
+  assert.equal(
+    hasRealSnapshotForDate({ ...realLatest, isDemo: true }, realHistory, {
+      playerTag: '#2G8890R8',
+      dateKey: '2026-12-29',
+    }),
+    false,
+  );
+  assert.equal(
+    hasRealSnapshotForDate(
+      realLatest,
+      { entries: [{ date: '2026-12-29', playerTag: '#2G8890R8', isDemo: true }] },
+      { playerTag: '#2G8890R8', dateKey: '2026-12-29' },
+    ),
+    false,
+  );
+  assert.equal(
+    hasRealSnapshotForDate(realLatest, realHistory, {
+      playerTag: '#2G8890R8',
+      dateKey: '2026-12-30',
+    }),
+    false,
+  );
+  assert.equal(
+    hasRealSnapshotForDate(realLatest, realHistory, {
+      playerTag: '#99999999',
+      dateKey: '2026-12-29',
+    }),
+    false,
   );
 });

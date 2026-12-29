@@ -58,7 +58,7 @@ export const RARITY_LABELS: Record<Lang, Record<RarityKey, string>> = {
 export const DICT = {
   zh: {
     brandSub: 'Lv.16 满级进度追踪',
-    refreshLabel: '每日 05:00 (UTC+8) 自动刷新',
+    refreshLabel: '每日 05:07 (UTC+8) 自动刷新',
     updatedAt: '数据更新于',
     langSwitch: 'EN',
     demoTitle: '当前展示为演示数据（尚未配置 Clash Royale API Token）',
@@ -108,7 +108,7 @@ export const DICT = {
     trendEmpty: '至少需要 1 条历史记录才能绘制趋势图。',
     levelTrendTitle: '不同卡牌等级数目变化趋势',
     levelTrendSubtitle: '按等级堆叠展示已解锁战斗卡的数量结构（Lv.16 满级在最顶层）',
-    levelTrendSingleDayHint: '当前为首日基线数据；次日 05:00 (UTC+8) 自动刷新后将连成堆叠面积趋势。',
+    levelTrendSingleDayHint: '当前为首日基线数据；次日 05:07 (UTC+8) 自动刷新后将连成堆叠面积趋势。',
     levelBandLower: '≤Lv.11',
     totalCardsLabel: '总计',
     selectedDateLabel: '选中日期',
@@ -177,7 +177,7 @@ export const DICT = {
   },
   en: {
     brandSub: 'Lv.16 Max Tracker',
-    refreshLabel: 'Auto-refreshes daily at 05:00 (UTC+8)',
+    refreshLabel: 'Auto-refreshes daily at 05:07 (UTC+8)',
     updatedAt: 'Updated',
     langSwitch: '中文',
     demoTitle: 'Showing Demo Data (CR_API_TOKEN not configured yet)',
@@ -227,7 +227,7 @@ export const DICT = {
     trendEmpty: 'At least 1 history entry is required to render the trend chart.',
     levelTrendTitle: 'Card Count by Level Trend',
     levelTrendSubtitle: 'Stacked area view of unlocked battle cards across levels (Lv.16 maxed on top)',
-    levelTrendSingleDayHint: 'Showing day-1 baseline; daily 05:00 (UTC+8) refreshes will connect into a stacked area trend.',
+    levelTrendSingleDayHint: 'Showing day-1 baseline; daily 05:07 (UTC+8) refreshes will connect into a stacked area trend.',
     levelBandLower: '≤Lv.11',
     totalCardsLabel: 'Total',
     selectedDateLabel: 'Selected date',
