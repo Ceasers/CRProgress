@@ -1,11 +1,36 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T13:12:05.205Z",
+  "updatedAt": "2026-12-29T00:50:59.844Z",
   "entries": [
     {
       "date": "2026-12-28",
       "playerTag": "#2G8890R8",
       "fetchedAt": "2026-12-28T13:12:05.205Z",
+      "isDemo": false,
+      "trophies": 14000,
+      "unlockedCount": 124,
+      "maxedCount": 26,
+      "upgradeableNextCount": 83,
+      "totalCopiesOwned": 324858,
+      "cardsNeededToMax": 32727,
+      "goldNeededToMax": 24000000,
+      "cardProgressPct": 96.1,
+      "goldProgressPct": 46.41,
+      "overallProgressPct": 71.26,
+      "evoUnlocked": 25,
+      "evoAvailable": 59,
+      "levelCounts": {
+        "12": 30,
+        "13": 31,
+        "14": 21,
+        "15": 16,
+        "16": 26
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "playerTag": "#2G8890R8",
+      "fetchedAt": "2026-12-29T00:50:59.844Z",
       "isDemo": false,
       "trophies": 14000,
       "unlockedCount": 124,
